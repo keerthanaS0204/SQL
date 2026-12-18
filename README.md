@@ -1,1 +1,1 @@
-# day-2-sql
+# SQL
