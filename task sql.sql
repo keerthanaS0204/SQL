@@ -90,6 +90,54 @@ FROM Students
 GROUP BY Department
 ORDER BY Average_Marks DESC
 LIMIT 1;
+CREATE TABLE Courses (
+   CourseID INT PRIMARY KEY,
+   CourseName VARCHAR(50)
+   );
+INSERT INTO Courses (CourseID, CourseName) VALUES
+(101, 'Database Management Systems'),
+(102, 'Python Programming'),
+(103, 'Data Structures');
+SELECT * FROM Courses;
+CREATE TABLE StudentCourses (
+    EntryID INT PRIMARY KEY,
+    RollNo INT,
+    CourseID INT,
+    FOREIGN KEY (RollNo) REFERENCES StudentDetails(RollNo),
+    FOREIGN KEY (CourseID) REFERENCES Courses(CourseID)
+);
+
+INSERT INTO StudentCourses (EntryID, RollNo, CourseID) VALUES (1, 101, 101);
+SELECT * FROM StudentCourses;
+INSERT INTO StudentCourses (EntryID, RollNo, CourseID) VALUES (2, 101, 999);
+select *
+from Students
+where Age = 18 and department = 'CSE';
+select *
+from Students 
+where department='CSE' or 'ECE';
+select * from Students where marks = 92;
+select * from Students where Name like 'R%';
+select * from Students where marks between 75 and 90;
+select * from Students where department in ('CSE','ECE','IT');
+select Name,marks,
+   CASE
+           WHEN Marks >= 40 THEN 'PASS'
+           ELSE 'FAIL'
+		end as result
+        
+  FROM Students;
+
+
+
+
+
+
+
+
+
+
+    
 
 
 
